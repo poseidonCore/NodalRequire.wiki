@@ -1,1 +1,2 @@
-cc
+######RATIONALE  
+Importantly, modules are initialised when first required in an executed module, and NOT when they are fetched. This behaviour saves memory, but is also more consistent with Node.js.  
