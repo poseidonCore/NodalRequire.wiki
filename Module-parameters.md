@@ -21,3 +21,22 @@ The `module` object contains the following properties:
 * `isInitialised:Boolean` When the all of module's requirements are loaded, it can be initialised upon first call.  
 * `type:"nodal"|"local"|"functional"` "nodal": sourced from a node_module folder along the caller's lineage; "local": sourced via a file path ('./'. '../', 'http://', etc); "functional": defined dynamically.  
 
+These are likely to increase if required.  
+
+They can be accessed directly from within a module via `module[]`.
+
+#####INCOMPATIBILITIES WITH NODE.JS MODULE PROPERTIES  
+A Node.js module has the following interface:  
+```
+interface NodeModule {
+    exports:Object;
+    require:(id:String)=>any;
+    id:String;
+    filename:String;
+    loaded:Boolean;
+    parent:Object;
+    children:Object[];
+}
+```
+**TODO: Currently, these inconsistencies may be a source of difficulty for some modules. They are planned to be properly abstracted. *** 
+
