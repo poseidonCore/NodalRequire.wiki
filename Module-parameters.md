@@ -1,4 +1,4 @@
-#####INITIALISATION PARAMETERS
+######INITIALISATION PARAMETERS
 Many browser-side requirers provide an environment with only `require`, `module`, `exports`.  
 
 However, for many Node.js modules to work, they also require access to `__filename` and `__dirname`.  
@@ -9,7 +9,7 @@ NodalRequire will resolve the full address and then put the file name in `__file
 * These are all lower case. **Unlike node.js**, currently different modules of different casing resolve to the same module. This is because the web is largely case-insensitive and building in case sensitivity at this stage may make things harder rather than easier, but this may change later if different registry differentiation is required.
 * `module.address` = `__filename` currently, but this may change later if different aliasing is required.  
 
-#####MODULE PROPERTIES  
+######MODULE PROPERTIES  
 The `module` object contains the following properties:  
 * `__dirname:String` The registered address of the folder containing the module's (lower case).  
 * `__filename:String` Alias for address.  
@@ -25,7 +25,7 @@ These are likely to increase if required.
 
 They can be accessed directly from within a module via `module[]`.
 
-#####INCOMPATIBILITIES WITH NODE.JS MODULE PROPERTIES  
+######INCOMPATIBILITIES WITH NODE.JS MODULE PROPERTIES  
 A Node.js module has the following interface:  
 ```
 interface NodeModule {
