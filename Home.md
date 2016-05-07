@@ -81,7 +81,7 @@ Using a time factor can help to ensure that new module definitions are used more
 ######CODE STYLE  
 NodalRequire is written in TypeScript and transpiled into JavaScript.  
 The JavaScript is not minned because some people don't read TypeScript.  
-You should therefore apply your own min techniques because the coding style is intentionally verbose.  
+You should therefore apply your own min techniques because the coding style is **intentionally verbose**.  
 Some stylistic features (such as variable priming at declaration) are designed to help optimise JIT compilation.  
 
 ***
