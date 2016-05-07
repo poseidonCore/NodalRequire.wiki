@@ -11,13 +11,13 @@ NodalRequire will resolve the full address and then put the file name in `__file
 
 #####MODULE PROPERTIES  
 The `module` object contains the following properties:  
-* __dirname:string; // The registered address of the folder containing the module's (lower case).  
-* __filename:string; // Alias for address.  
-* address:string; // The registered address of this module (lower case).  
-* definition:string; // The text of the module's definition.  
-* error?:Error; // Any error loading the module.  
-* exports:any; // The exports of the module. This is used for 'this' in binding.  
-* factory:Factory; // A function used to form the module closure = factory.toString() = definition.  
-* isInitialised:boolean; // When the all of module's requirements are loaded, it can be initialised upon first call.  
-* type:"nodal"|"local"|"functional"; // "nodal": sourced from a node_module folder along the caller's lineage; "local": sourced via a file path ('./'. '../', 'http://', etc); "functional": defined dynamically.  
+* __dirname:string; The registered address of the folder containing the module's (lower case).  
+* __filename:string; Alias for address.  
+* address:string; The registered address of this module (lower case).  
+* definition:string; The text of the module's definition.  
+* error?:Error; Any error loading the module.  
+* exports:any; The exports of the module. This is used for 'this' in binding.  
+* factory:Factory; A function used to form the module closure = factory.toString() = definition.  
+* isInitialised:boolean; When the all of module's requirements are loaded, it can be initialised upon first call.  
+* type:"nodal"|"local"|"functional"; "nodal": sourced from a node_module folder along the caller's lineage; "local": sourced via a file path ('./'. '../', 'http://', etc); "functional": defined dynamically.  
 
