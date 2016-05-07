@@ -3,7 +3,6 @@ The term 'nodal' is used because it is only node-like and this abstraction does 
 normal Node.js functionality or behaviours.  
 
 ***
-
 ######FUNCTIONALITY 
 NodalRequire attempts to simply find the module that best matches the path.  
 Modules with a relative address starting with an alphanumeric are considered to be node modules.  
@@ -31,6 +30,7 @@ Nodal modules are searched from the resolved paths
 This is slightly more generous than Node.js, which does not usually search the immediate folder but instead starts with the parent folder (ie step 2).  
 When a match is found, all previous search paths are aliased to it to avoid having to search those paths again.  
 This means that a node module can have multiple registry entries that all reference the final module registration.  
+
 ***  
 ######INSTALLATION  
 Install NodalRequire.js in a reachable path from your HTML document.  
@@ -42,6 +42,7 @@ eg <script src="scripts/NodalRequire.js" data-main="./modules/main"></script>
 Here startModuleId is relative to the HTML document (the loader) and NOT NodalRequire.js.  
 	eg startModuleId = "./main".  
 ***  
+
 ######USAGE  
 When the script tag is processed, it will hand control over to NodalRequire.js, which will attempt to load startModuleId as its first module.  
 All code that needs require() should be launched out of this start module.  
@@ -62,10 +63,12 @@ NodalRequire.requireAsync({
 });  
 ```
 This will execute the required module after all of its dependencies are loaded, and optionally callback to the calling script.  
+
 ***  
 ######PRELOADING  
 There is no support for programmatic preloading currently (ie NodalRequire.preLoad), which would load a module but not execute it.
 You can achieve this effect by simply noting these modules in the start module somewhere.
+
 ***  
 ######CACHING  
 You can influence (but not completely control) module browser caching by setting NodalRequire.cachingFrequency:  
@@ -73,12 +76,14 @@ You can influence (but not completely control) module browser caching by setting
 * "never": This includes a different random search string in the load request to help avoid any browser caching.  
 * "minutely"|"hourly"|"daily": This changed the search string in the load request by rounding down the current time to help avoid any browser caching.  
 Using a time factor can help to ensure that new module definitions are used more often, but that near-recurrent visits don't have a load impost.  
+
 ***  
 ######CODE STYLE  
 NodalRequire is written in TypeScript and transpiled into JavaScript.  
 The JavaScript is not minned because some people don't read TypeScript.  
 You should therefore apply your own min techniques because the coding style is intentionally verbose.  
 Some stylistic features (such as variable priming at declaration) are designed to help optimise JIT compilation.  
+
 ***
 ######LICENCE  
 This code is freeware. You may use it in your projects and reuse it as you please, as long as you accept that there is no liability accepted by myself or the publisher for its effects.  
