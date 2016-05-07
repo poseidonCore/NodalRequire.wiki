@@ -32,16 +32,16 @@ This means that a node module can have multiple registry entries that all refere
 
 ***  
 ######INSTALLATION  
-Install NodalRequire.js in a reachable path from your HTML document.  
+Install `NodalRequire.js` in a reachable path from your HTML document.  
 Include code like this in the HTML header BEFORE calling ANY scripts that rely on require():   
-```
-<script src="{pathFromHtmlDoc}/NodalRequire.js" data-main=startModuleId></script>  
-eg <script src="scripts/NodalRequire.js" data-main="./modules/main"></script>  
-```
-Here startModuleId is relative to the HTML document (the loader) and NOT NodalRequire.js.  
-	eg startModuleId = "./main".  
-***  
+`<script src="{pathFromHtmlDoc}/NodalRequire.js" data-main=startModuleId></script>`  
+eg 
+`<script src="scripts/NodalRequire.js" data-main="./modules/main"></script>`  
 
+Here `startModuleId` is relative to the HTML document (the loader) and NOT `NodalRequire.js`.  
+eg `startModuleId = "./main"`.  
+
+***  
 ######USAGE  
 When the script tag is processed, it will hand control over to NodalRequire.js, which will attempt to load startModuleId as its first module.  
 All code that needs require() should be launched out of this start module.  
