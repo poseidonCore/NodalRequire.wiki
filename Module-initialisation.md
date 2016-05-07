@@ -12,5 +12,5 @@ When a module is **defined**, it is stored as an unexectured function with the p
 
 The function is formed in the Global scope and is bound to `exports` (ie `exports` is its `this`). This is consistent with Node.js usage.  
 
-
+The `require` parameter closes over a function that tells NodalRequire to initialise the module and return a reference to the `module.exports`. If the module is already initialised, then only the reference to `module.exports` is returned.  
 
