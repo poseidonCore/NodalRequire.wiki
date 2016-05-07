@@ -11,7 +11,7 @@ The problem then becomes ensuring that control is handed over to a process only 
 **An important corollary of this rationale is that your code may have small delays while new requirements are prefetched and that you should structure your process control with hand-overs between modules rather than just loading modules haphazardly.**  
   
 ***
-######PREFETCHING  
+######PREFETCHING QUEUE  
 
 Prefetching gives the illusion of synchronicity at the point of module execution. The mechanism works on a simple queue that is expanded as new requirements are added and contracted as fetched requirements are registered.  
 
@@ -24,4 +24,14 @@ As long as you start the process with just 1 module, no matter how many sub-modu
 **You should not make multiple simultaneous calls to `NodalRequire.requireAsync` because this can currently handle just 1 callback and 1 original module at any one time. The first call to it should complete before making subsequent calls.**  
   
 ***  
-######PREFETCHING  
+######PREFETCHING MECHANISM  
+The mechanism works by starting with the original module 0:   
+* resolve the canonical address for module n
+* request the content from that address,
+* store the text for module n as a definition, 
+* search that text for any `require(id)` patterns,
+* extract them and add them to the queue,
+* remove module n from the queue,
+* ask the queue to check itself,
+* if there is nothing queued, then initialise module 0,
+* otherwise await other content downloads.
