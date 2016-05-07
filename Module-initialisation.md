@@ -1,2 +1,2 @@
 ######RATIONALE  
-Importantly, modules are initialised when first required in an executed module, and NOT when they are fetched. This behaviour saves memory, but is also more consistent with Node.js.  
+Importantly, modules are initialised when first required in an executed module, and NOT when they are fetched. This behaviour saves memory, but is also more consistent with Node.js. Also, modules are initialised only once (unlike other browser-side requirers). Any reference to a module that resolves to an address will be the same module throughout the entire structure that was spawned from the same loader (original HTML file).   
