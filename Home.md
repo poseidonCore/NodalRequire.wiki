@@ -79,7 +79,7 @@ NodalRequire is written in TypeScript and transpiled into JavaScript.
 The JavaScript is not minned because some people don't read TypeScript.  
 You should therefore apply your own min techniques because the coding style is intentionally verbose.  
 Some stylistic features (such as variable priming at declaration) are designed to help optimise JIT compilation.  
-***  
+***
 ######LICENCE  
 This code is freeware. You may use it in your projects and reuse it as you please, as long as you accept that there is no liability accepted by myself or the publisher for its effects.  
 If you do not accept this condition, then don't use it and instead pay a programmer for their work.  
